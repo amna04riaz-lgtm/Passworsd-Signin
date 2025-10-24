@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Signin</title>
+</head>
+<body>
+    <h1>Create Your Password</h1>
+<form onsubmit="passwordCheck();return false;">
+<label for="pass">Password:</label>
+<input type="password" name="Password" id="pass" placeholder="create password"/>
+<br><br>
+<button type="submit">Enter password</button>
+   </form>
+<!--javascript-->
+<script>
+function passwordCheck(){
+    //Get element
+let password=document.querySelector("#pass");
+let passVal=password.value;
+ 
+     //conditional statement
+
+let hasMinLength=passVal.length>=8;
+let hasLetters=/[a-z]/.test(passVal);
+let hasNumbers=/\d/.test(passVal);
+ if(hasMinLength&&hasLetters&&hasNumbers)
+ {
+    alert("Congrats you are sign in");
+    console.log("password is strong");
+ }
+ else
+ {
+    alert("you entered incorrect password") ;
+    console.log("password is incorrect");
+ }
+ console.log(passVal);
+}
+
+</script>
+</body>
+</html>
